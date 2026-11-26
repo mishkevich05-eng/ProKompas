@@ -391,7 +391,7 @@
           </div>
           <button class="btn btn-outline" onclick="skipUpload()">Заполнить вручную</button>
           <label class="checkbox-row" style="margin-top:16px;">
-            <input type="checkbox" id="consent-check">
+            <input type="checkbox" id="consent-check" onchange="onboardingConsentChanged()">
             <span>Согласие на обработку персональных данных</span>
           </label>
           <p style="font-size:12px; color:var(--text-secondary); margin-top:4px; padding-left:30px;">
@@ -1126,20 +1126,21 @@
     document.getElementById('ob-step-'+obStep).classList.add('active');
     for (let i=1;i<=3;i++) document.getElementById('dot-'+i).classList.toggle('active', i===obStep);
     document.getElementById('ob-btn').innerText = obStep===3 ? 'Начать использовать' : 'Далее';
-    document.getElementById('ob-btn').disabled = obStep===3;
+    document.getElementById('ob-btn').disabled = obStep===3 && !document.getElementById('consent-check').checked;
   }
   function simulateUpload() {
     const zone = document.getElementById('upload-zone');
     zone.classList.add('active');
     zone.innerHTML = '<div style="font-size:32px;">✅</div><div style="font-weight:600;">Резюме загружено</div><div style="font-size:13px;">Анализируем...</div>';
     setTimeout(() => {
-      document.getElementById('consent-check').checked = true;
-      showToast('Анализ завершён! Данные извлечены.');
+      showToast('Анализ завершён! Дайте согласие, чтобы продолжить.');
     }, 1200);
   }
   function skipUpload() {
-    document.getElementById('consent-check').checked = true;
-    nextObStep();
+    showToast('Резюме можно заполнить позже. Для продолжения отметьте согласие.');
+  }
+  function onboardingConsentChanged() {
+    if (obStep === 3) document.getElementById('ob-btn').disabled = !document.getElementById('consent-check').checked;
   }
 
   // Navigation
