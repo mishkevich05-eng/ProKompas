@@ -1324,6 +1324,14 @@
 
 <style>
 button:focus-visible,.filter-chip:focus-visible,.nav-item:focus-visible{outline:3px solid #2a9d8f66;outline-offset:2px}.vacancy-card:hover{transform:translateY(-2px);transition:.2s}.is-fav{color:#b7791f!important;border-color:#b7791f!important}
+
+  /* Prevent vacancy footer text and actions from colliding on narrow cards */
+  .vacancy-card .vacancy-footer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: stretch; }
+  .vacancy-card .salary { display: block; min-width: 0; white-space: normal; overflow-wrap: anywhere; line-height: 1.35; }
+  .vacancy-card .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; min-width: 0; }
+  .vacancy-card .actions .btn { width: 100%; min-width: 0; min-height: 42px; padding: 9px 8px; white-space: normal; line-height: 1.2; }
+  .h-scroll .vacancy-card { flex: 0 0 min(320px, calc(100vw - 56px)); min-width: 0; }
+  @media (max-width: 360px) { .vacancy-card .actions { grid-template-columns: minmax(0, 1fr); } }
 </style>
 <script>
 (()=>{const K='prokompas_demo_v2', roles=['Python-разработчик','Java-разработчик','Data Analyst','Frontend'];let db={};const read=()=>{try{db=JSON.parse(localStorage.getItem(K)||'{}')}catch{db={}}db.fav=db.fav||[];db.sent=db.sent||[]};const save=()=>localStorage.setItem(K,JSON.stringify(db));
